@@ -493,9 +493,10 @@ input[type="date"]::-webkit-date-and-time-value { text-align: left; }
   border-top: var(--border-width) solid var(--border);
   padding-top: var(--space-2);
   display: flex;
-  justify-content: space-between;
+  /* Both on the left: Netlify lays a "Powered by Netlify" pill over the bottom-right corner. */
+  justify-content: flex-start;
   flex-wrap: wrap;
-  gap: var(--space-1);
+  gap: var(--space-1) var(--space-3);
   font-size: 0.8rem;
   color: var(--text-muted);
 }
