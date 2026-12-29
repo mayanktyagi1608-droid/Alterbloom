@@ -12,12 +12,30 @@ module.exports = function (eleventyConfig) {
   eleventyConfig.addGlobalData("currentYear", () => new Date().getFullYear());
 
   // The journal. A post's "kind" is long (the default), short or instagram.
+  // A post ticked "Hide from the website" in the CMS (draft: true) is left out everywhere.
   const kindOf = (item) => item.data.kind || "long";
-  const newestFirst = (api) => api.getFilteredByTag("posts").sort((a, b) => b.date - a.date);
+  const newestFirst = (api) => api.getFilteredByTag("posts").filter((i) => !i.data.draft).sort((a, b) => b.date - a.date);
   eleventyConfig.addCollection("journal", (api) => newestFirst(api));
   eleventyConfig.addCollection("longReads", (api) => newestFirst(api).filter((i) => kindOf(i) === "long"));
   eleventyConfig.addCollection("shortNotes", (api) => newestFirst(api).filter((i) => kindOf(i) === "short"));
   eleventyConfig.addCollection("instagramPosts", (api) => newestFirst(api).filter((i) => kindOf(i) === "instagram"));
+
+  // Unfinished copy is written in square brackets, e.g. "[Name]" or "within [timeframe]".
+  // It stays in the CMS as a reminder but never reaches the site:
+  //   hasPlaceholder  true when a value still holds one (hide the whole block);
+  //   unbracket       drops the bracketed bits from a sentence, and any word left dangling
+  //                   before the full stop ("within [timeframe]." becomes "."); returns ""
+  //                   when nothing real is left, so {% if %} hides it.
+  const BRACKET = /\[[^\]]*\]/;
+  eleventyConfig.addFilter("hasPlaceholder", (value) => BRACKET.test(String(value || "")));
+  eleventyConfig.addFilter("unbracket", function (value) {
+    const s = String(value || "")
+      .replace(/\s*\[[^\]]*\]/g, "")
+      .replace(/\s+(within|in|by|for|of|at|from|to)(?=[.,!?]|$)/gi, "")
+      .replace(/\s+([.,!?])/g, "$1")
+      .trim();
+    return /[a-z]/i.test(s) ? s : "";
+  });
 
   // "12 Nov", for the small cards on the Journal page.
   eleventyConfig.addFilter("shortDate", function (dateObj) {

@@ -127,19 +127,32 @@ eleventyComputed:
         <p class="letter-sign note">{{ home.proof.signature }}</p>
       </div>
       <div class="proof-side">
+        {#- Anything still in [square brackets] is unfinished and stays hidden until it is filled in. #}
+        {%- if home.proof.review_headline and not (home.proof.review_headline | hasPlaceholder) %}
         <div class="paper review-card">
           <div class="menu-label">{{ home.proof.review_label }}</div>
           <div class="review-headline">{{ home.proof.review_headline }}</div>
+          {%- if home.proof.review_note and not (home.proof.review_note | hasPlaceholder) %}
           <p class="review-note">{{ home.proof.review_note }}</p>
+          {%- endif %}
         </div>
+        {%- endif %}
+        {%- if home.proof.quote and not (home.proof.quote | hasPlaceholder) %}
         <figure class="paper quote-card tilt-b">
           <blockquote>&ldquo;{{ home.proof.quote }}&rdquo;</blockquote>
+          {%- if home.proof.quote_by and not (home.proof.quote_by | hasPlaceholder) %}
           <figcaption>{{ home.proof.quote_by }}</figcaption>
+          {%- endif %}
         </figure>
+        {%- endif %}
+        {%- set dirs = [] %}
+        {%- for d in home.proof.directories %}{% if d and not (d | hasPlaceholder) %}{% set dirs = (dirs.push(d), dirs) %}{% endif %}{% endfor %}
+        {%- if dirs.length %}
         <div class="directories">
           <span class="directories-label">{{ home.proof.directories_label }}</span>
-          {%- for d in home.proof.directories %}<span class="tag">{{ d }}</span>{% endfor %}
+          {%- for d in dirs %}<span class="tag">{{ d }}</span>{% endfor %}
         </div>
+        {%- endif %}
       </div>
     </div>
   </div>
@@ -163,7 +176,8 @@ eleventyComputed:
       <li class="paper step {{ 'tilt-a' if loop.index is odd else 'tilt-b' }}">
         <span class="note step-num" aria-hidden="true">{{ loop.index }}</span>
         <h3>{{ s.title }}</h3>
-        <p>{{ s.body }}</p>
+        {%- set stepBody = s.body | unbracket %}
+        {%- if stepBody %}<p>{{ stepBody }}</p>{% endif %}
       </li>
       {%- endfor %}
     </ol>
@@ -197,16 +211,20 @@ eleventyComputed:
     </div>
     <div class="faq">
       {%- for f in home.faq.items %}
+      {%- set answer = f.answer | unbracket %}
+      {%- if answer %}
       <details class="faq-item">
         <summary><span>{{ f.question }}</span><span class="faq-plus" aria-hidden="true">+</span></summary>
-        <p>{{ f.answer }}</p>
+        <p>{{ answer }}</p>
       </details>
+      {%- endif %}
       {%- endfor %}
     </div>
   </div>
 </section>
 
-{# 11. Journal: the latest three posts, automatically #}
+{# 11. Journal: the latest three posts, automatically. Hidden until there is one. #}
+{%- if collections.longReads.length %}
 <section class="section" aria-labelledby="jH">
   <div class="container">
     <div class="journal-head">
@@ -225,6 +243,7 @@ eleventyComputed:
     </div>
   </div>
 </section>
+{%- endif %}
 
 {# 12. Enquiry: the RSVP card, built for thumbs #}
 <section class="section" id="enquire" aria-labelledby="enqH">

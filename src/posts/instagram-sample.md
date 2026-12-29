@@ -1,4 +1,5 @@
 ---
+draft: true
 kind: instagram
 title: Sample Instagram post
 date: 2026-08-24

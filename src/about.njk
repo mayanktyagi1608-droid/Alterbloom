@@ -33,7 +33,9 @@ eleventyComputed:
     <div class="story-words">
       <p>{{ about_page.story_body_1 }}</p>
       <p>{{ about_page.story_body_2 }}</p>
-      {%- if about_page.story_body_3 %}<p>{{ about_page.story_body_3 }}</p>{% endif %}
+      {#- Anything still in [square brackets] is unfinished and stays hidden until it is filled in. #}
+      {%- set story3 = about_page.story_body_3 | unbracket %}
+      {%- if story3 %}<p>{{ story3 }}</p>{% endif %}
       <p class="note story-sign">{{ about_page.signature }}</p>
     </div>
   </div>
@@ -76,7 +78,8 @@ eleventyComputed:
       <div class="card person">
         {%- if member.photo %}<img class="person-photo" src="{{ member.photo }}" alt="{{ member.photo_alt }}" loading="lazy" decoding="async">{% endif %}
         <h3>{{ member.name }}</h3>
-        <p>{{ member.role }}</p>
+        {%- set role = member.role | unbracket %}
+        {%- if role %}<p>{{ role }}</p>{% endif %}
       </div>
       {%- endfor %}
     </div>

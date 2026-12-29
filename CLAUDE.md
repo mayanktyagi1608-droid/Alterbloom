@@ -64,12 +64,24 @@ the macro and the data file, never in one page only.
 
 CMS and branches: `admin/index.html` starts the CMS by hand and picks the
 branch it saves to from the address it is opened at. The live site saves to
-`main`. A Netlify branch address listed in `BRANCH_SITES` there (currently
-`redesign-foundations--<site>.netlify.app` → `redesign/foundations`) saves
+`main`. A Netlify branch address listed in `BRANCH_SITES` there (e.g.
+`"redesign-foundations": "redesign/foundations"` for
+`redesign-foundations--<site>.netlify.app`; currently none) saves
 to that branch, so work in progress can be edited through the CMS without
 touching the live site. Any other preview address is read-only. When a
 branch is merged and finished, remove it from `BRANCH_SITES`; `git pull`
-before working on a branch someone is editing through the CMS.
+before working on a branch someone is editing through the CMS, and before
+any work on `main`, which the CMS commits to directly.
+
+Unfinished copy: text in square brackets (`[Name]`, `within [timeframe]`) is
+a placeholder. It stays in the data files so editors see it in the CMS, but
+the templates never show it: short fields use the `hasPlaceholder` filter to
+hide their whole block, longer text uses `unbracket` to drop the bracketed
+part (and the field if nothing real is left). Use the same filters on any new
+field that may hold a placeholder. Journal posts have a "Hide from the
+website" tick (`draft: true`): hidden posts are left out of every collection
+and get no page, and the Journal link disappears from the menus while no
+post is visible.
 
 ## Local development
 

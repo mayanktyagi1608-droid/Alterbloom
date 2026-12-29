@@ -324,6 +324,7 @@ collections:
     filter: { field: "kind", value: "long" }
     fields:
       - { label: "Kind", name: "kind", widget: "hidden", default: "long" }
+      - { label: "Hide from the website", name: "draft", widget: "boolean", default: false, required: false, hint: "Ticked, this post is saved but nobody sees it. Untick it when it is ready." }
       - { label: "Title", name: "title", widget: "string" }
       - { label: "Publish date", name: "date", widget: "datetime" }
       - label: "Category"
@@ -348,6 +349,7 @@ collections:
     filter: { field: "kind", value: "short" }
     fields:
       - { label: "Kind", name: "kind", widget: "hidden", default: "short" }
+      - { label: "Hide from the website", name: "draft", widget: "boolean", default: false, required: false, hint: "Ticked, this post is saved but nobody sees it. Untick it when it is ready." }
       - { label: "Name (for your own list here; not shown on the site)", name: "title", widget: "string" }
       - { label: "Date", name: "date", widget: "datetime" }
       - { label: "The note", name: "body", widget: "markdown", hint: "Keep it to a few sentences." }
@@ -363,6 +365,7 @@ collections:
     filter: { field: "kind", value: "instagram" }
     fields:
       - { label: "Kind", name: "kind", widget: "hidden", default: "instagram" }
+      - { label: "Hide from the website", name: "draft", widget: "boolean", default: false, required: false, hint: "Ticked, this post is saved but nobody sees it. Untick it when it is ready." }
       - { label: "Name (for your own list here; not shown on the site)", name: "title", widget: "string" }
       - { label: "Date", name: "date", widget: "datetime" }
       - { label: "Link to the Instagram post", name: "instagram_url", widget: "string", hint: "Open the post on Instagram, copy its link and paste it here." }

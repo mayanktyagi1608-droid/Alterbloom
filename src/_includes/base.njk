@@ -1,6 +1,7 @@
 {%- set pageTitle = seo_title or (title + " — Alterbloom") -%}
 {#- On the two pages that hold the enquiry form, Enquire jumps to the form. -#}
 {%- set enquireUrl = "#enquire" if (page.url == "/" or page.url == navigation.enquire_url) else navigation.enquire_url -%}
+{#- The Journal link is left out of the menus until there is a post that isn't hidden. -#}
 {%- set pageDescription = meta_description or excerpt or site.default_description -%}
 <!DOCTYPE html>
 <html lang="en-GB">
@@ -55,7 +56,9 @@
     <nav class="site-nav" id="site-nav" aria-label="Main">
       <ul>
         {%- for item in navigation.main %}
+        {%- if item.url != "/blog/" or collections.journal.length %}
         <li><a href="{{ item.url }}" {% if page.url and (page.url == item.url or (item.url != "/" and item.url in page.url)) %}aria-current="page"{% endif %}>{{ item.label }}</a></li>
+        {%- endif %}
         {%- endfor %}
         <li class="nav-cta"><a href="{{ enquireUrl }}">{{ navigation.enquire_label }}</a></li>
       </ul>
@@ -78,7 +81,9 @@
         <h4>Site</h4>
         <ul>
           {%- for item in navigation.footer %}
+          {%- if item.url != "/blog/" or collections.journal.length %}
           <li><a href="{{ item.url }}">{{ item.label }}</a></li>
+          {%- endif %}
           {%- endfor %}
         </ul>
       </div>

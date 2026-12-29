@@ -17,7 +17,7 @@
     //   - any other preview address (a pull request's deploy preview) is read-only, because
     //     saving from it would write this version's content into main.
     (function () {
-      var BRANCH_SITES = { "redesign-foundations": "redesign/foundations" };
+      var BRANCH_SITES = {};
       var host = window.location.hostname;
       var prefix = host.indexOf("--") > -1 ? host.split("--")[0] : "";
       var branch = prefix ? BRANCH_SITES[prefix] : "main";

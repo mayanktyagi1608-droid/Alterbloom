@@ -1,4 +1,5 @@
 ---
+draft: true
 kind: short
 title: Sample short note
 date: 2026-08-27
